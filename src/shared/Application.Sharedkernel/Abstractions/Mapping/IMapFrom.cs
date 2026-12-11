@@ -1,10 +1,9 @@
-﻿using AutoMapper;
 
 namespace Application.SharedKernel.Abstractions.Mapping;
 
 public interface IMapFrom<T>
 {
-    void Mapping(Profile profile);
+    void Mapping(Profile profile) => profile.CreateMap(typeof(T), GetType());
 
 }
 public interface IQueryFilter<T>

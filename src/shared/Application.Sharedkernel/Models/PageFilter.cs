@@ -1,6 +1,4 @@
 ﻿using Application.SharedKernel.Abstractions.Mapping;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 using System.Reflection;

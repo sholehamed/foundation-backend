@@ -18,7 +18,7 @@ namespace Modules.System.Identity.Application.Features.Tenants.Queries
         public override void Mapping(Profile profile)
         {
             profile.CreateMap<Tenant, TenantResloveBySlugDto>()
-                .ForMember(x => x.Code, opt => opt.MapFrom(x => GetTenantCode(x)));
+                .ForMember(x => x.Code, opt => opt.MapFrom(x => string.IsNullOrEmpty(x.Domain) ? x.Slug : x.Slug + "-" + x.Domain));
         }
         public static string GetTenantCode(Tenant tenant)
         {

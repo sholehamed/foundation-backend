@@ -23,6 +23,9 @@
     <Project Path="src/shared/Infrastructure.Sharedkernel/Infrastructure.Sharedkernel.csproj" />
     <Project Path="src/shared/Web.Sharedkernel/Web.Sharedkernel.csproj" />
   </Folder>
+  <Folder Name="/src/tools/">
+    <Project Path="src/tools/Foundation.Mapping.Build/Foundation.Mapping.Build.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Foundation.Bff.Tests/Foundation.Bff.Tests.csproj" />
     <Project Path="tests/Foundation.Bff.SqlServerTests/Foundation.Bff.SqlServerTests.csproj" />

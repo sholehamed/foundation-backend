@@ -1,4 +1,3 @@
-﻿using AutoMapper;
 
 namespace Application.SharedKernel.Abstractions.Mapping
 {
