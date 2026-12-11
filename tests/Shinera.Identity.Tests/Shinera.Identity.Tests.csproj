@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <IsTestProject>true</IsTestProject>
+    <FoundationGenerateMappings>true</FoundationGenerateMappings>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>

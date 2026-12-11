@@ -1,0 +1,38 @@
+<Project>
+  <!-- Opt in once per module. The declaration generator must run BEFORE the
+       Mapperly source generator: Roslyn generators cannot consume each other's output. -->
+  <PropertyGroup Condition="'$(FoundationGenerateMappings)' == 'true'">
+    <FoundationMappingToolProject>$(MSBuildThisFileDirectory)src/tools/Foundation.Mapping.Build/Foundation.Mapping.Build.csproj</FoundationMappingToolProject>
+    <WarningsAsErrors>$(WarningsAsErrors);RMG068</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FoundationGenerateMappings)' == 'true'">
+    <PackageReference Include="Riok.Mapperly" ExcludeAssets="runtime" PrivateAssets="all" />
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)src/tools/Foundation.Mapping.Build/mapperly.globalconfig" />
+    <ProjectReference Include="$(FoundationMappingToolProject)" ReferenceOutputAssembly="false" PrivateAssets="all"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;OutDir;OutputPath;PublishDir;PublishSingleFile;PublishAot" />
+  </ItemGroup>
+  <Target Name="FoundationGenerateMapperlyDeclarations"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="ResolveReferences;GenerateGlobalUsings"
+          Condition="'$(FoundationGenerateMappings)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_FoundationMappingOutput>$(IntermediateOutputPath)foundation-mapping</_FoundationMappingOutput>
+      <_FoundationMappingSources>$(IntermediateOutputPath)foundation-mapping-sources.txt</_FoundationMappingSources>
+      <_FoundationMappingReferences>$(IntermediateOutputPath)foundation-mapping-references.txt</_FoundationMappingReferences>
+      <_FoundationMappingSymbols>$(IntermediateOutputPath)foundation-mapping-symbols.txt</_FoundationMappingSymbols>
+    </PropertyGroup>
+    <MakeDir Directories="$(_FoundationMappingOutput)" />
+    <WriteLinesToFile File="$(_FoundationMappingSources)" Lines="@(Compile->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_FoundationMappingReferences)" Lines="@(ReferencePath->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_FoundationMappingSymbols)" Lines="$(DefineConstants)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <MSBuild Projects="$(FoundationMappingToolProject)" Targets="GetTargetPath"
+             Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework)"
+             RemoveProperties="RuntimeIdentifier;SelfContained;OutDir;OutputPath;PublishDir;PublishSingleFile;PublishAot">
+      <Output TaskParameter="TargetOutputs" ItemName="_FoundationMappingTool" />
+    </MSBuild>
+    <Exec Command="dotnet &quot;@(_FoundationMappingTool->'%(FullPath)')&quot; &quot;$(_FoundationMappingSources)&quot; &quot;$(_FoundationMappingReferences)&quot; &quot;$(_FoundationMappingSymbols)&quot; &quot;$(_FoundationMappingOutput)&quot;" />
+    <ItemGroup>
+      <Compile Include="$(_FoundationMappingOutput)/*.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

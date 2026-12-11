@@ -13,7 +13,7 @@ namespace Application.SharedKernel
             this IServiceCollection services,
             params Assembly[] assemblies) where TProfile : MappingProfile, new()
         {
-            services.AddAutoMapper(x => x.AddProfile<TProfile>());
+            services.AddFoundationMapping(assemblies.Append(typeof(TProfile).Assembly).Distinct().ToArray());
 
             services.AddScoped<IDispatcher, DispatcherClass>();
 
@@ -26,6 +26,7 @@ namespace Application.SharedKernel
             params Assembly[] assemblies)
         {
             services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
+            services.AddFoundationMapping(assemblies);
             services.AddScoped<IDispatcher, DispatcherClass>();
 
             RegisterHandlers(services, assemblies);

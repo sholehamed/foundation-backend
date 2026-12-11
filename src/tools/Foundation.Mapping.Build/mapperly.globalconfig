@@ -1,0 +1,3 @@
+is_global = true
+# Never silently fall back to a non-inlined mapping in IQueryable projection.
+dotnet_diagnostic.RMG068.severity = error

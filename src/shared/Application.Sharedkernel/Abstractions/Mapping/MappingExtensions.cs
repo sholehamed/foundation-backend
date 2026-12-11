@@ -1,6 +1,4 @@
 ﻿using Application.SharedKernel.Models;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.SharedKernel.Abstractions.Mapping;

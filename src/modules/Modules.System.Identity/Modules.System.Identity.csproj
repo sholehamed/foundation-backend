@@ -1,4 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <FoundationGenerateMappings>true</FoundationGenerateMappings>
+  </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Shinera.Identity.SqlServerTests" />
   </ItemGroup>
