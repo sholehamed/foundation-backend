@@ -3,7 +3,7 @@ namespace Application.SharedKernel.Abstractions.Mapping;
 
 public interface IMapFrom<T>
 {
-    void Mapping(Profile profile) => profile.CreateMap(typeof(T), GetType());
+    void Mapping(Profile profile) => profile.CreateMap(typeof(T), this.GetType());
 
 }
 public interface IQueryFilter<T>

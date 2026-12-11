@@ -314,7 +314,7 @@ internal static class Program
         var writeIgnores = write ? Properties(target)
             .Where(x => x.SetMethod?.DeclaredAccessibility == Accessibility.Public &&
                         !sourceNames.Contains(x.Name) && !explicitNames.Contains(x.Name))
-            .Select(x => x.Name).Order(StringComparer.Ordinal).ToArray() : [];
+            .Select(x => x.Name).Order(StringComparer.Ordinal).ToArray() : Array.Empty<string>();
 
         var mapperStrategy = write ? "None" : "Target";
         sb.AppendLine($"[{Attributes}Mapper(RequiredMappingStrategy = {Attributes}RequiredMappingStrategy.{mapperStrategy}, PropertyNameMappingStrategy = {Attributes}PropertyNameMappingStrategy.CaseInsensitive, AutoUserMappings = false, PreferParameterlessConstructors = true, ThrowOnPropertyMappingNullMismatch = false)]");
